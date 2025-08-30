@@ -1,0 +1,44 @@
+-- ✨ قائمة اللاعبين اللي تبي تراقبهم
+local trackedPlayers = {
+    "Player1",
+    "Player2",
+    "Player3"
+}
+
+local Players = game:GetService("Players")
+
+-- إنشاء ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TrackerGUI"
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- إنشاء زر Toggle
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Size = UDim2.new(0, 100, 0, 40)
+ToggleButton.Position = UDim2.new(0, 20, 0, 50)
+ToggleButton.Text = "👁 Show"
+ToggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.Font = Enum.Font.SourceSansBold
+ToggleButton.TextSize = 20
+ToggleButton.Parent = ScreenGui
+
+-- إنشاء Frame للقائمة
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 200, 0, (#trackedPlayers * 30) + 20)
+Frame.Position = UDim2.new(0, 20, 0, 100)
+Frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+Frame.BackgroundTransparency = 0.2
+Frame.Visible = false -- بالبداية مخفي
+Frame.Parent = ScreenGui
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Parent = Frame
+UIListLayout.Padding = UDim.new(0, 5)
+
+-- جدول للاحتفاظ بالليبلات
+local labels = {}
+
+-- إنشاء الليبلات لكل لاعب
+for _, name in ipairs(trackedPlayers) do
+    local Label = Instance.new("TextLabel")
